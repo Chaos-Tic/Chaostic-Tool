@@ -1,3 +1,10 @@
+chaostictool (2.2.5-1) unstable; urgency=medium
+
+  * Bundled builds (Windows installer, AppImage, archives) ship PySide6 6.12.1 and dnspython 2.9.2.
+  * Documentation: version references and download links aligned to the 2.2.5 release.
+
+ -- Chaos-Tic <58691435+Chaos-Tic@users.noreply.github.com>  Mon, 14 Dec 2026 18:30:00 +0100
+
 chaostictool (2.2.4-1) unstable; urgency=medium
 
   * Henon handoff: the exported recon.json is now written readable by the invoking operator (owned by SUDO_USER) when ChaosticTool runs under sudo, instead of root:600 — so Henon, running as the normal user, can read it. The ownership handback is restricted to the target results tree (or an operator-owned parent) and never applies to an arbitrary path under a root-only directory.

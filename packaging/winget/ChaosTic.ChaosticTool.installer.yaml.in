@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.@SCHEMA@.schema.json
+PackageIdentifier: ChaosTic.ChaosticTool
+PackageVersion: @VERSION@
+InstallerType: inno
+Scope: user
+MinimumOSVersion: 10.0.17763.0
+InstallerSwitches:
+  Custom: /TASKS=""
+ProductCode: '{1DBE58AE-AF15-4FBC-B610-E4D6AD047EB1}_is1'
+AppsAndFeaturesEntries:
+  - DisplayName: ChaosticTool Desktop
+    Publisher: Chaos-Tic
+    ProductCode: '{1DBE58AE-AF15-4FBC-B610-E4D6AD047EB1}_is1'
+    InstallerType: inno
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/Chaos-Tic/Chaostic-Tool/releases/download/v@VERSION@/ChaosticTool-Setup-@VERSION@-windows-x64.exe
+    InstallerSha256: @SHA256@
+  - Architecture: arm64
+    InstallerUrl: https://github.com/Chaos-Tic/Chaostic-Tool/releases/download/v@VERSION@/ChaosticTool-Setup-@VERSION@-windows-arm64.exe
+    InstallerSha256: @SHA256@
+ManifestType: installer
+ManifestVersion: @SCHEMA@

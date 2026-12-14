@@ -3,7 +3,7 @@
 %global debug_package %{nil}
 %global __os_install_post %{nil}
 Name:           chaostictool
-Version:        2.2.4
+Version:        2.2.5
 Release:        1%{?dist}
 Summary:        Terminal and desktop interfaces for authorized security testing
 License:        GPL-3.0-or-later
@@ -82,6 +82,10 @@ fi
 %{_datadir}/icons/hicolor/scalable/apps/chaostictool-desktop.svg
 
 %changelog
+* Mon Dec 14 2026 Chaos-Tic <58691435+Chaos-Tic@users.noreply.github.com> - 2.2.5-1
+- Bundled builds (Windows installer, AppImage, archives) ship PySide6 6.12.1 and dnspython 2.9.2.
+- Documentation: version references and download links aligned to 2.2.5.
+
 * Sat Nov 07 2026 Chaos-Tic <58691435+Chaos-Tic@users.noreply.github.com> - 2.2.4-1
 - Henon handoff: the exported recon.json is written readable by the invoking operator (owned by SUDO_USER) under sudo instead of root:600, so Henon (normal user) can read it; ownership handback gated to the results tree / an operator-owned parent, never an arbitrary root-only path.
 - Documentation: version references and download links aligned to 2.2.4.

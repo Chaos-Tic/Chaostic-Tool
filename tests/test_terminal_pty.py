@@ -34,6 +34,9 @@ class TerminalTests(unittest.TestCase):
         fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', rows, columns, 0, 0))
         original = termios.tcgetattr(slave)
         env = dict(os.environ, TERM='xterm-256color', CHAOSTIC_THEME=mode, PYTHONUTF8='1')
+        # Colour must not depend on the shell that runs the suite: NO_COLOR is
+        # honoured by the application, so the child never inherits it.
+        env.pop('NO_COLOR', None)
         process = subprocess.Popen([sys.executable, '-u', '-c', source], cwd=ROOT,
                                    stdin=slave, stdout=slave, stderr=slave, env=env,
                                    start_new_session=True)

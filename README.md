@@ -327,6 +327,7 @@ ChaosticTool adheres to the privacy and security principles of the [Chaos-Tic](h
 - **[Architecture & Internals](docs/ARCHITECTURE.md)**: Process model, PTY backend, install manifest, and source map.
 - **[User Guide](docs/USER_GUIDE.md)**: Command reference, flags, desktop walkthrough, API keys and theme controls.
 - **[Henon export](docs/HENON_EXPORT.md)**: Emit a `recon.json` the [Henon](https://github.com/Chaos-Tic) attack-path engine can ingest, from a target's saved recon.
+- **[Tool matrix](docs/TOOL_MATRIX.md)**: What each tool and profile consumes, produces and needs, per platform; generated from the catalogue.
 - **[Compatibility Matrix](docs/COMPATIBILITY.md)**: Dated CI evidence per platform, catalogue coverage, and package channels.
 - **[GitHub updates](docs/UPDATES.md)**: What the once-a-day release check sends, how to disable it, how updates are applied.
 - **[Testing & CI](docs/TESTING.md)**: Unit tests, headless X11 visual contracts, and clean container validation.

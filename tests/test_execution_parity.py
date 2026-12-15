@@ -168,15 +168,39 @@ class ExecutionParityTests(unittest.TestCase):
         self.assertEqual(cli["output"], "[redacted]\n")
         self.assertNotIn(secret, cli["output"])
 
+    def run_until_timeout(self, run, name: str, startup_delay: float = 0.0) -> dict:
+        # A deadline shorter than the interpreter start-up proves nothing about
+        # partial output, and that start-up time belongs to the machine. The
+        # child leaves a marker once its output is written; a run whose deadline
+        # came first is repeated with a longer one instead of being judged.
+        source = ("import os,pathlib,sys,time; time.sleep(float(sys.argv[2])); "
+                  "os.write(1,b'partial\\n'); "
+                  "pathlib.Path(sys.argv[1]).write_text('written'); time.sleep(30)")
+        for attempt, timeout in enumerate((0.5, 2.0, 8.0)):
+            written = self.root / f"{name}-{attempt}.written"
+            command = [sys.executable, "-u", "-c", source, str(written), str(startup_delay)]
+            result = run(command, timeout=timeout)
+            self.assertEqual(result["status"], "failed", f"{name} must report the timeout")
+            self.assertNotEqual(result["code"], 0)
+            if written.exists():
+                return result
+        self.fail(f"{name} fixture wrote nothing within {timeout} s")
+
     def test_timeout_preserves_matching_partial_output_and_failure(self):
-        command = [sys.executable, "-u", "-c",
-                   "import os,time; os.write(1,b'partial\\n'); time.sleep(30)"]
-        cli = self.canonical(self.run_cli(command, timeout=0.2))
-        desktop = self.canonical(self.run_desktop(command, timeout=0.2))
+        cli = self.canonical(self.run_until_timeout(self.run_cli, "cli"))
+        desktop = self.canonical(self.run_until_timeout(self.run_desktop, "desktop"))
         self.assertEqual(cli, desktop)
         self.assertEqual(cli["status"], "failed")
         self.assertNotEqual(cli["code"], 0)
         self.assertTrue(cli["output"].startswith("partial\n"), cli["output"])
+
+    def test_timeout_shorter_than_start_up_is_retried_with_a_longer_one(self):
+        # The same contract when the first deadline fires before any output.
+        for name, run in (("cli", self.run_cli), ("desktop", self.run_desktop)):
+            with self.subTest(adapter=name):
+                result = self.canonical(self.run_until_timeout(run, name, startup_delay=1.0))
+                self.assertEqual(result["status"], "failed")
+                self.assertTrue(result["output"].startswith("partial\n"), result["output"])
 
     def test_empty_success_has_an_empty_journal(self):
         self.assert_fixture("pass", "")
